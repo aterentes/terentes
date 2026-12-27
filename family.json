@@ -1,6 +1,6 @@
 {
   "title": "Terentes-Printzios Network",
-  "title_el": "Δίκτυο Τερεντές-Πρίντζιος",
+  "title_el": "Οικογενειακό Δίκτυο Τερεντές-Πρίντζιος",
   "subtitle": "Personal websites, IT insights, and medical research from Greece.",
   "subtitle_el": "Προσωπικές ιστοσελίδες, τεχνολογία πληροφορικής και ιατρική έρευνα από την Ελλάδα.",
   "members": [
@@ -12,14 +12,23 @@
       "role": "IT Professional",
       "role_el": "Επαγγελματίας Πληροφορικής",
       "accent": "violet",
-      "photo": "aterentes_400x400.jpg",
+      "photo": "./aterentes_400x400.jpg",
       "bio": "UK Computer Science & MSc Business IT graduate working in technology in Greece since 2002.",
       "bio_el": "Πτυχιούχος Πληροφορικής & MSc Business IT (Ηνωμένο Βασίλειο), ενεργός στον χώρο της τεχνολογίας στην Ελλάδα από το 2002.",
-      "website": "",
+      "website": "https://thanos.terentes.com",
       "socials": [
-        { "label": "X", "url": "" },
-        { "label": "LinkedIn", "url": "" },
-        { "label": "Instagram", "url": "" }
+        {
+          "label": "X",
+          "url": "https://x.com/aterentes"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://linkedin.com/in/aterentes"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://instagram.com/aterentes"
+        }
       ]
     },
     {
@@ -30,15 +39,24 @@
       "role": "Interventional Cardiologist",
       "role_el": "Επεμβατικός Καρδιολόγος",
       "accent": "teal",
-      "photo": "dterentes_400x400.jpg",
+      "photo": "./dterentes_400x400.jpg",
       "bio": "University of Patras medical honors graduate (2007) with a PhD from the University of Athens (2014).",
       "bio_el": "Αριστούχος Ιατρικής Σχολής Πανεπιστημίου Πατρών (2007) και Διδάκτωρ του Εθνικού & Καποδιστριακού Πανεπιστημίου Αθηνών (2014).",
-      "website": "",
+      "website": "https://dimitris.terentes.com",
       "socials": [
-        { "label": "X", "url": "" },
-        { "label": "LinkedIn", "url": "" },
-        { "label": "Instagram", "url": "" },
-        { "label": "Facebook", "url": "" }
+        {
+          "label": "X",
+          "url": "https://x.com/dterentes"
+        },
+        {
+          "label": "LinkedIn"
+        },
+        {
+          "label": "Instagram"
+        },
+        {
+          "label": "Facebook"
+        }
       ]
     },
     {
@@ -49,14 +67,19 @@
       "role": "Junior",
       "role_el": "Junior",
       "accent": "slate",
-      "photo": "gterentes_4.png",
+      "photo": "./gterentes_4.png",
       "bio": "Born in the UK in 2020 and growing up in Greece since 2021.",
       "bio_el": "Γεννήθηκε στο Ηνωμένο Βασίλειο το 2020 και μεγαλώνει στην Ελλάδα από το 2021.",
-      "website": "",
       "socials": [
-        { "label": "X", "url": "" },
-        { "label": "LinkedIn", "url": "" },
-        { "label": "Instagram", "url": "" }
+        {
+          "label": "X"
+        },
+        {
+          "label": "LinkedIn"
+        },
+        {
+          "label": "Instagram"
+        }
       ]
     }
   ]
