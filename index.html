@@ -377,36 +377,45 @@
       root.setAttribute('lang', currentLang);
       langBtn.textContent = t.nextLangLabel;
 
+      const clean = v => (typeof v === 'string' ? v.trim() : '');
+
       document.getElementById('site-title').textContent =
-        currentLang === 'el' ? (siteData.title_el || t.title) : (siteData.title || t.title);
+        clean(currentLang === 'el' ? (siteData.title_el || t.title) : (siteData.title || t.title));
       document.getElementById('site-subtitle').textContent =
-        currentLang === 'el' ? (siteData.subtitle_el || t.subtitle) : (siteData.subtitle || t.subtitle);
+        clean(currentLang === 'el' ? (siteData.subtitle_el || t.subtitle) : (siteData.subtitle || t.subtitle));
       document.getElementById('footer-label').textContent = t.footerLabel;
       document.getElementById('footer-contact').textContent = t.contact;
 
       const members = siteData.members || [];
       document.getElementById('grid').innerHTML = members.map((m, idx) => {
         const fb = greekDefaults[idx] || {};
-        const name = currentLang === 'el' ? (m.name_el || fb.name || m.name) : m.name;
-        const surname = currentLang === 'el' ? (m.surname_el || fb.surname || m.surname) : m.surname;
-        const role = currentLang === 'el' ? (m.role_el || fb.role || m.role) : m.role;
-        const bio = currentLang === 'el' ? (m.bio_el || fb.bio || m.bio) : m.bio;
+        const name = clean(currentLang === 'el' ? (m.name_el || fb.name || m.name) : m.name);
+        const surname = clean(currentLang === 'el' ? (m.surname_el || fb.surname || m.surname) : m.surname);
+        const role = clean(currentLang === 'el' ? (m.role_el || fb.role || m.role) : m.role);
+        const bio = clean(currentLang === 'el' ? (m.bio_el || fb.bio || m.bio) : m.bio);
+        const accent = clean(m.accent) || 'slate';
+        const photo = clean(m.photo).replace(/^\.?\//, '');
+        const website = clean(m.website);
+
+        const socialsHtml = (m.socials || [])
+          .filter(s => clean(s.url))
+          .map(s => `<a href="${clean(s.url)}" target="_blank" rel="noopener">${clean(s.label)}</a>`)
+          .join('');
 
         return `
-          <article class="card ${m.accent || 'slate'}">
-            <img class="avatar" src="./${m.photo}" alt="${name} ${surname}" />
+          <article class="card ${accent}">
+            <img class="avatar" src="./${photo}" alt="${name} ${surname}" />
             <span class="badge">${role}</span>
             <h2>${name}</h2>
             <div class="subname">${surname}</div>
             <p class="bio">${bio}</p>
-            <div class="socials">
-              ${(m.socials || []).map(s => `<a href="${s.url || '#'}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
-            </div>
-            <a class="cta" href="${m.website || '#'}">${t.cta}</a>
+            <div class="socials">${socialsHtml}</div>
+            ${website ? `<a class="cta" href="${website}">${t.cta}</a>` : ''}
           </article>
         `;
       }).join('');
     }
+
 
     langBtn.addEventListener('click', () => {
       currentLang = currentLang === 'en' ? 'el' : 'en';
