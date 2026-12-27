@@ -1,0 +1,47 @@
+{
+  "title": "Terentes-Printzios Network",
+  "subtitle": "Personal websites, IT insights, and medical research from Greece.",
+  "members": [
+    {
+      "name": "Thanos (Athanasios)",
+      "surname": "Terentes Printzios",
+      "role": "IT Professional",
+      "accent": "violet",
+      "photo": "aterentes_400x400.jpg",
+      "bio": "UK Computer Science & MSc Business IT graduate working in technology in Greece since 2002.",
+      "website": "https://terentes.com",
+      "socials": [
+        { "label": "X", "url": "https://x.com" },
+        { "label": "LinkedIn", "url": "https://linkedin.com" },
+        { "label": "Instagram", "url": "https://instagram.com" }
+      ]
+    },
+    {
+      "name": "Dimitris (Dimitrios)",
+      "surname": "Terentes Printzios",
+      "role": "Interventional Cardiologist",
+      "accent": "teal",
+      "photo": "dterentes_400x400.jpg",
+      "bio": "University of Patras medical honors graduate (2007) with a PhD from the University of Athens (2014).",
+      "website": "https://terentes.com",
+      "socials": [
+        { "label": "X", "url": "https://x.com" },
+        { "label": "LinkedIn", "url": "linkedin.com" },
+        { "label": "Google Scholar", "url": "https://google.com" },
+        { "label": "ResearchGate", "url": "researchgate.net/profile/Dimitrios-Terentes-Printzios" }
+      ]
+    },
+    {
+      "name": "Giorgos (Georgios)",
+      "surname": "Terentes Printzios",
+      "role": "Junior",
+      "accent": "slate",
+      "photo": "gterentes_4.png",
+      "bio": "Born in the UK in 2020 and growing up in Greece since 2021.",
+      "website": "https://terentes.com",
+      "socials": [
+        { "label": "Instagram", "url": "instagram.com" }
+      ]
+    }
+  ]
+}
