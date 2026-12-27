@@ -202,6 +202,108 @@
     footer a { color: var(--muted); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
   </style>
+  <script>
+  (function () {
+    const base = 'https://' + 'terentes.com';
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": base + "/#website",
+          "name": "Terentes.com — Terentes-Printzios Family Network",
+          "alternateName": "Δίκτυο Τερεντές-Πρίντζιος",
+          "url": base + "/",
+          "inLanguage": ["en", "el"],
+          "about": [
+            { "@id": base + "/#thanos" },
+            { "@id": base + "/#dimitris" },
+            { "@id": base + "/#giorgos" }
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": base + "/#thanos",
+          "name": "Thanos Terentes Printzios",
+          "givenName": "Athanasios",
+          "familyName": "Terentes Printzios",
+          "alternateName": ["Thanos Terentes-Printzios", "Αθανάσιος Τερεντές Πρίντζιος"],
+          "jobTitle": "Senior Partner Development Manager – Technology Partners, EMEA",
+          "worksFor": { "@type": "Organization", "name": "Amazon Web Services (AWS)" },
+          "alumniOf": [{ "@type": "CollegeOrUniversity", "name": "The University of Manchester" }],
+          "knowsAbout": ["Cloud Computing", "Strategic Partner Ecosystems", "Enterprise Modernization", "Oracle", "AWS"],
+          "url": "https://" + "https://terentes.com",
+          "image": base + "/aterentes_400x400.jpg",
+          "sibling": { "@id": base + "/#dimitris" },
+          "sameAs": [
+            "https://" + "https://linkedin.com",
+            "https://" + "https://x.com",
+            "https://" + "https://instagram.com"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": base + "/#dimitris",
+          "name": "Dimitris Terentes Printzios",
+          "givenName": "Dimitrios",
+          "familyName": "Terentes Printzios",
+          "alternateName": ["Dimitrios Terentes-Printzios", "Dimitrios G. Terentes-Printzios", "Δημήτριος Τερεντές-Πρίντζιος"],
+          "honorificPrefix": "Dr.",
+          "honorificSuffix": "MD, PhD",
+          "jobTitle": "Interventional Cardiologist",
+          "worksFor": [
+            { "@type": "Hospital", "name": "Hippokration General Hospital of Athens" },
+            { "@type": "CollegeOrUniversity", "name": "National and Kapodistrian University of Athens" }
+          ],
+          "alumniOf": [
+            { "@type": "CollegeOrUniversity", "name": "National and Kapodistrian University of Athens" },
+            { "@type": "CollegeOrUniversity", "name": "University of Patras" },
+            { "@type": "Organization", "name": "Oxford University Hospitals NHS Trust" }
+          ],
+          "knowsAbout": ["Interventional Cardiology", "Hypertension", "Arterial Stiffness", "Vascular Aging", "Coronary Physiology"],
+          "url": "https://" + "https://terentes.com",
+          "image": base + "/dterentes_400x400.jpg",
+          "sibling": { "@id": base + "/#thanos" },
+          "children": { "@id": base + "/#giorgos" },
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "ORCID",
+            "value": "0000-0003-4039-8263"
+          },
+          "sameAs": [
+            "https://" + "orcid.org/0000-0003-4039-8263",
+            "https://" + "https://google.com",
+            "https://" + "www.researchgate.net/profile/Dimitrios-Terentes-Printzios",
+            "https://" + "esc365.escardio.org/person/126857",
+            "https://" + "pubmed.ncbi.nlm.nih.gov/?term=Terentes-Printzios+D",
+            "https://" + "www.acardio-ekpa.gr/i-kliniki/anthropino-dynamiko/iatroi-esy/91-dimitrios-terentes/",
+            "https://" + "https://linkedin.com",
+            "https://" + "https://x.com",
+            "https://" + "https://instagram.com",
+            "https://" + "https://facebook.com"
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": base + "/#giorgos",
+          "name": "Giorgos Terentes Printzios",
+          "givenName": "Georgios",
+          "familyName": "Terentes Printzios",
+          "alternateName": ["Γεώργιος Τερεντές Πρίντζιος"],
+          "url": "https://" + "https://terentes.com",
+          "image": base + "/gterentes_4.png",
+          "parent": { "@id": base + "/#dimitris" }
+        }
+      ]
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(script);
+  })();
+</script>
+
 </head>
 
 <body>
