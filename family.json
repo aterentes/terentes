@@ -1,6 +1,7 @@
 {
   "title": "Terentes-Printzios Network",
   "subtitle": "Personal websites, IT insights, and medical research from Greece.",
+  "domain": "terentes.com",
   "members": [
     {
       "name": "Thanos (Athanasios)",
@@ -9,11 +10,11 @@
       "accent": "violet",
       "photo": "aterentes_400x400.jpg",
       "bio": "UK Computer Science & MSc Business IT graduate working in technology in Greece since 2002.",
-      "website": "https://terentes.com",
+      "subdomain": "thanos",
       "socials": [
-        { "label": "X", "url": "https://x.com" },
-        { "label": "LinkedIn", "url": "https://linkedin.com" },
-        { "label": "Instagram", "url": "https://instagram.com" }
+        { "label": "X", "host": "x.com", "path": "aterentes" },
+        { "label": "LinkedIn", "host": "https://linkedin.com", "path": "in/aterentes" },
+        { "label": "Instagram", "host": "instagram.com", "path": "aterentes" }
       ]
     },
     {
@@ -23,12 +24,12 @@
       "accent": "teal",
       "photo": "dterentes_400x400.jpg",
       "bio": "University of Patras medical honors graduate (2007) with a PhD from the University of Athens (2014).",
-      "website": "https://terentes.com",
+      "subdomain": "dimitris",
       "socials": [
-        { "label": "X", "url": "https://x.com" },
-        { "label": "LinkedIn", "url": "linkedin.com" },
-        { "label": "Google Scholar", "url": "https://google.com" },
-        { "label": "ResearchGate", "url": "researchgate.net/profile/Dimitrios-Terentes-Printzios" }
+        { "label": "X", "host": "x.com", "path": "dterentes" },
+        { "label": "LinkedIn", "host": "linkedin.com", "path": "in/dimitrios-terentes-printzios" },
+        { "label": "Google Scholar", "host": "https://google.com", "path": "citations?user=w1KRD3gAAAAJ" },
+        { "label": "ResearchGate", "host": "researchgate.net", "path": "profile/Dimitrios-Terentes-Printzios" }
       ]
     },
     {
@@ -38,9 +39,9 @@
       "accent": "slate",
       "photo": "gterentes_4.png",
       "bio": "Born in the UK in 2020 and growing up in Greece since 2021.",
-      "website": "https://terentes.com",
+      "subdomain": "giorgos",
       "socials": [
-        { "label": "Instagram", "url": "instagram.com" }
+        { "label": "Instagram", "host": "instagram.com", "path": "" }
       ]
     }
   ]
