@@ -83,28 +83,29 @@
   </footer>
 
   <script>
-    const toUrl = u => !u ? '#' : (/^https?:\/\//i.test(u) ? u : 'https://' + u);
-
     fetch('./family.json')
       .then(res => res.json())
       .then(data => {
         if (data.title) document.querySelector('header h1').textContent = data.title;
         if (data.subtitle) document.querySelector('header p').textContent = data.subtitle;
+        const rootDomain = data.domain || 'terentes.com';
         const members = data.members || [];
 
-        // Inject Person JSON-LD dynamically with full URLs
+        const buildSiteUrl = m => m.subdomain ? `https://${m.subdomain}.${rootDomain}/` : `https://${rootDomain}/`;
+        const buildSocialUrl = s => s.path ? `https://${s.host}/${s.path.replace(/^\/+/, '')}` : `https://${s.host}`;
+
         const ld = document.createElement('script');
         ld.type = 'application/ld+json';
         ld.textContent = JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "Terentes.com",
-          "url": window.location.origin + "/",
+          "url": `https://${rootDomain}/`,
           "about": members.map(m => ({
             "@type": "Person",
             "name": `${m.name} ${m.surname}`,
             "jobTitle": m.role,
-            "url": toUrl(m.website)
+            "url": buildSiteUrl(m)
           }))
         });
         document.head.appendChild(ld);
@@ -117,9 +118,9 @@
             <div class="subname">${m.surname}</div>
             <p class="bio">${m.bio}</p>
             <div class="socials">
-              ${(m.socials || []).map(s => `<a href="${toUrl(s.url)}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
+              ${(m.socials || []).map(s => `<a href="${buildSocialUrl(s)}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
             </div>
-            <a class="cta" href="${toUrl(m.website)}">Visit Website →</a>
+            <a class="cta" href="${buildSiteUrl(m)}">Visit Website →</a>
           </article>
         `).join('');
       })
