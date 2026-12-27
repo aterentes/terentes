@@ -8,23 +8,29 @@ content:
     type: file
     path: family.json
     fields:
-      - { name: title, label: Main Heading, type: string }
-      - { name: subtitle, label: Subtitle, type: text }
+      - { name: title, label: Main Heading (EN), type: string }
+      - { name: title_el, label: Main Heading (EL), type: string }
+      - { name: subtitle, label: Subtitle (EN), type: text }
+      - { name: subtitle_el, label: Subtitle (EL), type: text }
       - name: members
         label: Family Members
         type: object
         list: true
         fields:
-          - { name: name, label: Display Name, type: string }
-          - { name: surname, label: Surname, type: string }
-          - { name: role, label: Role Badge, type: string }
+          - { name: name, label: Display Name (EN), type: string }
+          - { name: name_el, label: Display Name (EL), type: string }
+          - { name: surname, label: Surname (EN), type: string }
+          - { name: surname_el, label: Surname (EL), type: string }
+          - { name: role, label: Role Badge (EN), type: string }
+          - { name: role_el, label: Role Badge (EL), type: string }
           - name: accent
             label: Card Color
             type: select
             options:
               values: [violet, teal, slate]
           - { name: photo, label: Portrait Photo, type: image }
-          - { name: bio, label: Short Bio, type: text }
+          - { name: bio, label: Short Bio (EN), type: text }
+          - { name: bio_el, label: Short Bio (EL), type: text }
           - { name: website, label: Website URL, type: string }
           - name: socials
             label: Social Links
