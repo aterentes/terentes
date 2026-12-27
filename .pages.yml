@@ -10,7 +10,6 @@ content:
     fields:
       - { name: title, label: Main Heading, type: string }
       - { name: subtitle, label: Subtitle, type: text }
-      - { name: domain, label: Root Domain, type: string }
       - name: members
         label: Family Members
         type: object
@@ -26,12 +25,11 @@ content:
               values: [violet, teal, slate]
           - { name: photo, label: Portrait Photo, type: image }
           - { name: bio, label: Short Bio, type: text }
-          - { name: subdomain, label: Subdomain (e.g. thanos), type: string }
+          - { name: website, label: Website URL, type: string }
           - name: socials
             label: Social Links
             type: object
             list: true
             fields:
               - { name: label, label: Platform Name, type: string }
-              - { name: host, label: Domain (e.g. x.com), type: string }
-              - { name: path, label: Handle or Path, type: string }
+              - { name: url, label: Profile URL, type: string }
