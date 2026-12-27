@@ -13,28 +13,13 @@
   <meta property="og:site_name" content="Terentes.com" />
   <meta property="og:title" content="Terentes-Printzios Family Network" />
   <meta property="og:description" content="Personal websites, IT insights, and cardiology research." />
-  <meta property="og:image" content="https://terentes.com" />
+  <meta property="og:image" content="./aterentes_400x400.jpg" />
 
   <!-- X / Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Terentes-Printzios Family Network" />
   <meta name="twitter:description" content="Personal websites, IT insights, and cardiology research." />
-  <meta name="twitter:image" content="https://terentes.com" />
-
-  <!-- Structured Data for Google SEO -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Terentes.com",
-    "url": "https://terentes.com",
-    "about": [
-      { "@type": "Person", "name": "Thanos Terentes Printzios", "jobTitle": "IT Professional", "url": "https://terentes.com" },
-      { "@type": "Person", "name": "Dimitris Terentes Printzios", "jobTitle": "Interventional Cardiologist", "url": "https://terentes.com" },
-      { "@type": "Person", "name": "Giorgos Terentes Printzios", "url": "https://terentes.com" }
-    ]
-  }
-  </script>
+  <meta name="twitter:image" content="./aterentes_400x400.jpg" />
 
   <style>
     :root { --bg: #0b0d11; --card: #131720; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
@@ -98,12 +83,33 @@
   </footer>
 
   <script>
+    const toUrl = u => !u ? '#' : (/^https?:\/\//i.test(u) ? u : 'https://' + u);
+
     fetch('./family.json')
       .then(res => res.json())
       .then(data => {
         if (data.title) document.querySelector('header h1').textContent = data.title;
         if (data.subtitle) document.querySelector('header p').textContent = data.subtitle;
-        document.getElementById('grid').innerHTML = (data.members || []).map(m => `
+        const members = data.members || [];
+
+        // Inject Person JSON-LD dynamically with full URLs
+        const ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Terentes.com",
+          "url": window.location.origin + "/",
+          "about": members.map(m => ({
+            "@type": "Person",
+            "name": `${m.name} ${m.surname}`,
+            "jobTitle": m.role,
+            "url": toUrl(m.website)
+          }))
+        });
+        document.head.appendChild(ld);
+
+        document.getElementById('grid').innerHTML = members.map(m => `
           <article class="card ${m.accent || 'slate'}">
             <img class="avatar" src="./${m.photo}" alt="${m.name} ${m.surname}" />
             <span class="badge">${m.role}</span>
@@ -111,9 +117,9 @@
             <div class="subname">${m.surname}</div>
             <p class="bio">${m.bio}</p>
             <div class="socials">
-              ${(m.socials || []).map(s => `<a href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
+              ${(m.socials || []).map(s => `<a href="${toUrl(s.url)}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
             </div>
-            <a class="cta" href="${m.website}">Visit Website →</a>
+            <a class="cta" href="${toUrl(m.website)}">Visit Website →</a>
           </article>
         `).join('');
       })
