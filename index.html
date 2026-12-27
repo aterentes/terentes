@@ -1,98 +1,425 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Terentes.com — Family Network</title>
-  <meta name="description" content="Official family directory for Thanos, Dimitris, and Giorgos in Greece." />
+  <title>Terentes.com — Terentes-Printzios Family Network</title>
+  <meta name="description" content="Official family directory for Thanos, Dimitris, and Giorgos Terentes-Printzios in Greece. IT insights, interventional cardiology research, and personal hubs." />
+  <meta name="keywords" content="Terentes, Printzios, Thanos Terentes, Dimitris Terentes, Giorgos Terentes, Greece, IT, Cardiology" />
+  <meta name="author" content="Terentes-Printzios Family" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0b0d11" id="meta-theme-color" />
   <link rel="canonical" href="https://terentes.com" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c3aed'/%3E%3Cstop offset='100%25' stop-color='%230d9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='700' font-size='28'%3ETP%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./aterentes_400x400.jpg" />
 
   <!-- Open Graph / LinkedIn / Facebook -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://terentes.com" />
   <meta property="og:site_name" content="Terentes.com" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="el_GR" />
   <meta property="og:title" content="Terentes-Printzios Family Network" />
-  <meta property="og:description" content="Personal websites, IT insights, and cardiology research." />
+  <meta property="og:description" content="Personal websites, IT insights, and cardiology research from Greece." />
   <meta property="og:image" content="./aterentes_400x400.jpg" />
+  <meta property="og:image:alt" content="Terentes-Printzios Family Network" />
 
   <!-- X / Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Terentes-Printzios Family Network" />
-  <meta name="twitter:description" content="Personal websites, IT insights, and cardiology research." />
+  <meta name="twitter:description" content="Personal websites, IT insights, and cardiology research from Greece." />
   <meta name="twitter:image" content="./aterentes_400x400.jpg" />
 
   <style>
-    :root { --bg: #0b0d11; --card: #131720; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+    :root {
+      --bg: #0b0d11;
+      --card: rgba(19, 23, 32, 0.78);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --subname: #64748b;
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --pill-hover: rgba(255, 255, 255, 0.13);
+      --eyebrow: #a78bfa;
+      --avatar-border: #273244;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --card: rgba(255, 255, 255, 0.84);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --subname: #64748b;
+      --pill-bg: rgba(15, 23, 42, 0.05);
+      --pill-hover: rgba(15, 23, 42, 0.1);
+      --eyebrow: #6d28d9;
+      --avatar-border: #cbd5e1;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 3rem 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1.5rem 3rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
     }
-    header { text-align: center; margin-bottom: 3rem; max-width: 640px; }
-    .eyebrow { color: #a78bfa; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    header h1 { font-size: 2.35rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
-    header p { color: var(--muted); font-size: 1.05rem; line-height: 1.55; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; max-width: 1080px; width: 100%; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; max-width: 440px; } }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .controls {
+      position: fixed;
+      top: 1.15rem;
+      right: 1.25rem;
+      z-index: 10;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .control-btn {
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .control-btn:hover {
+      border-color: #7c3aed;
+      transform: translateY(-1px);
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 640px;
+    }
+
+    .eyebrow {
+      color: var(--eyebrow);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.6rem;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      max-width: 1080px;
+      width: 100%;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; max-width: 440px; }
+    }
+
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 1.25rem;
-      padding: 2rem 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
     }
+
     .card:hover { transform: translateY(-6px); }
-    .card.violet:hover { border-color: #7c3aed; box-shadow: 0 12px 30px -10px rgba(124, 58, 237, 0.35); }
-    .card.teal:hover   { border-color: #0d9488; box-shadow: 0 12px 30px -10px rgba(13, 148, 136, 0.35); }
-    .card.slate:hover  { border-color: #475569; box-shadow: 0 12px 30px -10px rgba(71, 85, 105, 0.25); }
-    .avatar { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: center top; margin-bottom: 1.15rem; border: 2px solid #273244; }
-    .badge { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem; }
-    .violet .badge { background: rgba(124, 58, 237, 0.15); color: #a78bfa; }
-    .teal .badge   { background: rgba(13, 148, 136, 0.15); color: #2dd4bf; }
-    .slate .badge  { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; }
-    .card h2 { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.2rem; }
-    .subname { font-size: 0.85rem; color: #64748b; margin-bottom: 0.9rem; }
-    .bio { color: var(--muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.25rem; flex-grow: 1; }
-    .socials { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; justify-content: center; }
-    .socials a { color: #94a3b8; font-size: 0.8rem; text-decoration: none; padding: 0.25rem 0.55rem; border-radius: 0.4rem; background: rgba(255,255,255,0.04); }
-    .socials a:hover { color: #fff; background: rgba(255,255,255,0.1); }
-    .cta {
-      display: inline-block; width: 100%; font-size: 0.9rem; font-weight: 600; padding: 0.65rem 1.2rem;
-      border-radius: 999px; text-decoration: none; color: #fff; background: rgba(255, 255, 255, 0.07);
-      transition: background 0.2s ease;
+    .card.violet:hover { border-color: #7c3aed; box-shadow: 0 14px 32px -10px rgba(124, 58, 237, 0.32); }
+    .card.teal:hover   { border-color: #0d9488; box-shadow: 0 14px 32px -10px rgba(13, 148, 136, 0.32); }
+    .card.slate:hover  { border-color: #64748b; box-shadow: 0 14px 32px -10px rgba(100, 116, 139, 0.25); }
+
+    .avatar {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      margin-bottom: 1.15rem;
+      border: 2px solid var(--avatar-border);
     }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .violet .badge { background: rgba(124, 58, 237, 0.15); color: #8b5cf6; }
+    .teal .badge   { background: rgba(13, 148, 136, 0.15); color: #0d9488; }
+    .slate .badge  { background: rgba(148, 163, 184, 0.15); color: #64748b; }
+    [data-theme="dark"] .violet .badge { color: #a78bfa; }
+    [data-theme="dark"] .teal .badge   { color: #2dd4bf; }
+    [data-theme="dark"] .slate .badge  { color: #cbd5e1; }
+
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .subname {
+      font-size: 0.85rem;
+      color: var(--subname);
+      margin-bottom: 0.9rem;
+    }
+
+    .bio {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .socials {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .socials a {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 0.28rem 0.65rem;
+      border-radius: 0.45rem;
+      background: var(--pill-bg);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .socials a:hover {
+      color: var(--text);
+      background: var(--pill-hover);
+    }
+
+    .cta {
+      display: inline-block;
+      width: 100%;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.65rem 1.2rem;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--pill-bg);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .card .cta:hover { color: #ffffff; }
     .violet .cta:hover { background: #7c3aed; }
     .teal .cta:hover   { background: #0d9488; }
-    .slate .cta:hover  { background: #334155; }
-    footer { margin-top: 3.5rem; color: #64748b; font-size: 0.85rem; text-align: center; }
-    footer a { color: #94a3b8; text-decoration: none; }
+    .slate .cta:hover  { background: #475569; }
+
+    footer {
+      margin-top: 3.5rem;
+      color: var(--subname);
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
     footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <div class="controls">
+    <button class="control-btn" id="lang-toggle" type="button" aria-label="Switch language">ΕΛ</button>
+    <button class="control-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">☀️ Light</button>
+  </div>
+
   <header>
     <div class="eyebrow">Terentes.com</div>
-    <h1>Terentes-Printzios Network</h1>
-    <p>Personal websites, IT insights, and medical research from Greece.</p>
+    <h1 id="site-title">Terentes-Printzios Network</h1>
+    <p id="site-subtitle">Personal websites, IT insights, and medical research from Greece.</p>
   </header>
 
   <main class="grid" id="grid"></main>
 
   <footer>
-    © 2026 Terentes.com · Terentes.net — Terentes Printzios Family Network · <a href="mailto:info@terentes.com">Contact Us</a>
+    <span>© 2026 Terentes.com · Terentes.net — </span>
+    <span id="footer-label">Terentes Printzios Family Network</span> ·
+    <a href="mailto:info@terentes.com" id="footer-contact">Contact Us</a>
   </footer>
 
   <script>
+    /* 1. Theme Switcher */
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    const metaTheme = document.getElementById('meta-theme-color');
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      localStorage.setItem('tp-theme', theme);
+      themeBtn.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
+      metaTheme.setAttribute('content', theme === 'dark' ? '#0b0d11' : '#f4f6fb');
+    }
+
+    const savedTheme = localStorage.getItem('tp-theme') ||
+      (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    applyTheme(savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    });
+
+    /* 2. Dual Language (EN / EL) & Card Rendering */
+    const langBtn = document.getElementById('lang-toggle');
+    let currentLang = localStorage.getItem('tp-lang') || 'en';
+    let siteData = null;
+
+    const i18n = {
+      en: {
+        title: 'Terentes-Printzios Network',
+        subtitle: 'Personal websites, IT insights, and medical research from Greece.',
+        cta: 'Visit Website →',
+        footerLabel: 'Terentes Printzios Family Network',
+        contact: 'Contact Us',
+        nextLangLabel: 'ΕΛ'
+      },
+      el: {
+        title: 'Δίκτυο Τερεντές-Πρίντζιος',
+        subtitle: 'Προσωπικές ιστοσελίδες, τεχνολογία πληροφορικής και ιατρική έρευνα από την Ελλάδα.',
+        cta: 'Επίσκεψη →',
+        footerLabel: 'Οικογενειακό Δίκτυο Τερεντές Πρίντζιος',
+        contact: 'Επικοινωνία',
+        nextLangLabel: 'EN'
+      }
+    };
+
+    const greekDefaults = [
+      {
+        name: 'Θάνος (Αθανάσιος)',
+        surname: 'Τερεντές Πρίντζιος',
+        role: 'Επαγγελματίας Πληροφορικής',
+        bio: 'Πτυχιούχος Πληροφορικής & MSc Business IT (Ηνωμένο Βασίλειο), ενεργός στον χώρο της τεχνολογίας στην Ελλάδα από το 2002.'
+      },
+      {
+        name: 'Δημήτρης (Δημήτριος)',
+        surname: 'Τερεντές Πρίντζιος',
+        role: 'Επεμβατικός Καρδιολόγος',
+        bio: 'Αριστούχος Ιατρικής Σχολής Πανεπιστημίου Πατρών (2007) και Διδάκτωρ του Εθνικού & Καποδιστριακού Πανεπιστημίου Αθηνών (2014).'
+      },
+      {
+        name: 'Γιώργος (Γεώργιος)',
+        surname: 'Τερεντές Πρίντζιος',
+        role: 'Junior',
+        bio: 'Γεννήθηκε στο Ηνωμένο Βασίλειο το 2020 και μεγαλώνει στην Ελλάδα από το 2021.'
+      }
+    ];
+
+    function renderContent() {
+      if (!siteData) return;
+      const t = i18n[currentLang];
+      root.setAttribute('lang', currentLang);
+      langBtn.textContent = t.nextLangLabel;
+
+      document.getElementById('site-title').textContent =
+        currentLang === 'el' ? (siteData.title_el || t.title) : (siteData.title || t.title);
+      document.getElementById('site-subtitle').textContent =
+        currentLang === 'el' ? (siteData.subtitle_el || t.subtitle) : (siteData.subtitle || t.subtitle);
+      document.getElementById('footer-label').textContent = t.footerLabel;
+      document.getElementById('footer-contact').textContent = t.contact;
+
+      const members = siteData.members || [];
+      document.getElementById('grid').innerHTML = members.map((m, idx) => {
+        const fb = greekDefaults[idx] || {};
+        const name = currentLang === 'el' ? (m.name_el || fb.name || m.name) : m.name;
+        const surname = currentLang === 'el' ? (m.surname_el || fb.surname || m.surname) : m.surname;
+        const role = currentLang === 'el' ? (m.role_el || fb.role || m.role) : m.role;
+        const bio = currentLang === 'el' ? (m.bio_el || fb.bio || m.bio) : m.bio;
+
+        return `
+          <article class="card ${m.accent || 'slate'}">
+            <img class="avatar" src="./${m.photo}" alt="${name} ${surname}" />
+            <span class="badge">${role}</span>
+            <h2>${name}</h2>
+            <div class="subname">${surname}</div>
+            <p class="bio">${bio}</p>
+            <div class="socials">
+              ${(m.socials || []).map(s => `<a href="${s.url || '#'}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
+            </div>
+            <a class="cta" href="${m.website || '#'}">${t.cta}</a>
+          </article>
+        `;
+      }).join('');
+    }
+
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'el' : 'en';
+      localStorage.setItem('tp-lang', currentLang);
+      renderContent();
+    });
+
+    /* 3. Load family.json & Inject JSON-LD Structured Data */
     fetch('./family.json')
       .then(res => res.json())
       .then(data => {
-        if (data.title) document.querySelector('header h1').textContent = data.title;
-        if (data.subtitle) document.querySelector('header p').textContent = data.subtitle;
-        const rootDomain = data.domain || 'terentes.com';
-        const members = data.members || [];
-
-        const buildSiteUrl = m => m.subdomain ? `https://${m.subdomain}.${rootDomain}/` : `https://${rootDomain}/`;
-        const buildSocialUrl = s => s.path ? `https://${s.host}/${s.path.replace(/^\/+/, '')}` : `https://${s.host}`;
+        siteData = data;
+        renderContent();
 
         const ld = document.createElement('script');
         ld.type = 'application/ld+json';
@@ -100,31 +427,102 @@
           "@context": "https://schema.org",
           "@type": "WebSite",
           "name": "Terentes.com",
-          "url": `https://${rootDomain}/`,
-          "about": members.map(m => ({
+          "url": "https://terentes.com",
+          "about": (data.members || []).map(m => ({
             "@type": "Person",
             "name": `${m.name} ${m.surname}`,
             "jobTitle": m.role,
-            "url": buildSiteUrl(m)
+            "url": m.website || "https://terentes.com"
           }))
         });
         document.head.appendChild(ld);
-
-        document.getElementById('grid').innerHTML = members.map(m => `
-          <article class="card ${m.accent || 'slate'}">
-            <img class="avatar" src="./${m.photo}" alt="${m.name} ${m.surname}" />
-            <span class="badge">${m.role}</span>
-            <h2>${m.name}</h2>
-            <div class="subname">${m.surname}</div>
-            <p class="bio">${m.bio}</p>
-            <div class="socials">
-              ${(m.socials || []).map(s => `<a href="${buildSocialUrl(s)}" target="_blank" rel="noopener">${s.label}</a>`).join('')}
-            </div>
-            <a class="cta" href="${buildSiteUrl(m)}">Visit Website →</a>
-          </article>
-        `).join('');
       })
       .catch(err => console.error('Failed to load family.json:', err));
+
+    /* 4. Interactive Animated Network Background */
+    (function initCanvas() {
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width, height, particles;
+      const mouse = { x: -9999, y: -9999 };
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(Math.floor((width * height) / 18000), 75);
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 1.8 + 1.1,
+          hue: Math.random() > 0.5 ? '124, 58, 237' : '13, 148, 136'
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+      window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
+      resize();
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const isDark = root.getAttribute('data-theme') === 'dark';
+        const lineAlpha = isDark ? 0.16 : 0.14;
+        const dotAlpha = isDark ? 0.65 : 0.55;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (!prefersReduced) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0 || p.x > width) p.vx *= -1;
+            if (p.y < 0 || p.y > height) p.vy *= -1;
+          }
+
+          const dxm = mouse.x - p.x;
+          const dym = mouse.y - p.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM < 170) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(124, 58, 237, ${(1 - distM / 170) * 0.35})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(${p.hue}, ${(1 - dist / 135) * lineAlpha})`;
+              ctx.lineWidth = 0.9;
+              ctx.stroke();
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.hue}, ${dotAlpha})`;
+          ctx.fill();
+        }
+
+        if (!prefersReduced) requestAnimationFrame(draw);
+      }
+
+      draw();
+    })();
   </script>
 </body>
 </html>
+
