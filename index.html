@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terentes.com — Family Network</title>
+  <meta name="description" content="Official family directory for Thanos, Dimitris, and Giorgos in Greece." />
+  <link rel="canonical" href="https://terentes.com/" />
+
+  <!-- Open Graph / LinkedIn / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://terentes.com/" />
+  <meta property="og:site_name" content="Terentes.com" />
+  <meta property="og:title" content="Terentes-Printzios Family Network" />
+  <meta property="og:description" content="Personal websites, IT insights, and cardiology research." />
+  <meta property="og:image" content="https://terentes.com" />
+
+  <!-- X / Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terentes-Printzios Family Network" />
+  <meta name="twitter:description" content="Personal websites, IT insights, and cardiology research." />
+  <meta name="twitter:image" content="https://terentes.com" />
+
+  <!-- Structured Data for Google SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Terentes.com",
+    "url": "https://terentes.com/",
+    "about": [
+      { "@type": "Person", "name": "Thanos Terentes Printzios", "jobTitle": "IT Professional", "url": "https://terentes.com" },
+      { "@type": "Person", "name": "Dimitris Terentes Printzios", "jobTitle": "Interventional Cardiologist", "url": "https://terentes.com" },
+      { "@type": "Person", "name": "Giorgos Terentes Printzios", "url": "https://terentes.com" }
+    ]
+  }
+  </script>
+
+  <style>
+    :root { --bg: #0b0d11; --card: #131720; --border: #1e293b; --text: #f8fafc; --muted: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+    header { text-align: center; margin-bottom: 3rem; max-width: 640px; }
+    .eyebrow { color: #a78bfa; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+    header h1 { font-size: 2.35rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.6rem; }
+    header p { color: var(--muted); font-size: 1.05rem; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; max-width: 1080px; width: 100%; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; max-width: 440px; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 1.25rem;
+      padding: 2rem 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card.violet:hover { border-color: #7c3aed; box-shadow: 0 12px 30px -10px rgba(124, 58, 237, 0.35); }
+    .card.teal:hover   { border-color: #0d9488; box-shadow: 0 12px 30px -10px rgba(13, 148, 136, 0.35); }
+    .card.slate:hover  { border-color: #475569; box-shadow: 0 12px 30px -10px rgba(71, 85, 105, 0.25); }
+    .avatar { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; object-position: center top; margin-bottom: 1.15rem; border: 2px solid #273244; }
+    .badge { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.25rem 0.75rem; border-radius: 999px; margin-bottom: 0.75rem; }
+    .violet .badge { background: rgba(124, 58, 237, 0.15); color: #a78bfa; }
+    .teal .badge   { background: rgba(13, 148, 136, 0.15); color: #2dd4bf; }
+    .slate .badge  { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; }
+    .card h2 { font-size: 1.35rem; font-weight: 600; margin-bottom: 0.2rem; }
+    .subname { font-size: 0.85rem; color: #64748b; margin-bottom: 0.9rem; }
+    .bio { color: var(--muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 1.25rem; flex-grow: 1; }
+    .socials { display: flex; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; justify-content: center; }
+    .socials a { color: #94a3b8; font-size: 0.8rem; text-decoration: none; padding: 0.25rem 0.55rem; border-radius: 0.4rem; background: rgba(255,255,255,0.04); }
+    .socials a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+    .cta {
+      display: inline-block; width: 100%; font-size: 0.9rem; font-weight: 600; padding: 0.65rem 1.2rem;
+      border-radius: 999px; text-decoration: none; color: #fff; background: rgba(255, 255, 255, 0.07);
+      transition: background 0.2s ease;
+    }
+    .violet .cta:hover { background: #7c3aed; }
+    .teal .cta:hover   { background: #0d9488; }
+    .slate .cta:hover  { background: #334155; }
+    footer { margin-top: 3.5rem; color: #64748b; font-size: 0.85rem; text-align: center; }
+    footer a { color: #94a3b8; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Terentes.com</div>
+    <h1>Terentes-Printzios Network</h1>
+    <p>Personal websites, IT insights, and medical research from Greece.</p>
+  </header>
+
+  <main class="grid">
+    <!-- Thanos -->
+    <article class="card violet">
+      <img class="avatar" src="person1.jpg" alt="Thanos Terentes Printzios" />
+      <span class="badge">IT Professional</span>
+      <h2>Thanos (Athanasios)</h2>
+      <div class="subname">Terentes Printzios</div>
+      <p class="bio">UK Computer Science &amp; MSc Business IT graduate working in technology in Greece since 2002.</p>
+      <div class="socials">
+        <a href="https://x.com" target="_blank" rel="noopener">X</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <a class="cta" href="https://terentes.com">Visit Website →</a>
+    </article>
+
+    <!-- Dimitris -->
+    <article class="card teal">
+      <img class="avatar" src="person2.jpg" alt="Dimitris Terentes Printzios" />
+      <span class="badge">Interventional Cardiologist</span>
+      <h2>Dimitris (Dimitrios)</h2>
+      <div class="subname">Terentes Printzios</div>
+      <p class="bio">University of Patras medical honors graduate (2007) with a PhD from the University of Athens (2014).</p>
+      <div class="socials">
+        <a href="https://x.com" target="_blank" rel="noopener">X</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <a class="cta" href="https://terentes.com">Visit Website →</a>
+    </article>
+
+    <!-- Giorgos -->
+    <article class="card slate">
+      <img class="avatar" src="person3.jpg" alt="Giorgos Terentes Printzios" />
+      <span class="badge">Junior</span>
+      <h2>Giorgos (Georgios)</h2>
+      <div class="subname">Terentes Printzios</div>
+      <p class="bio">Born in the UK in 2020 and growing up in Greece since 2021.</p>
+      <div class="socials">
+        <a href="https://x.com" target="_blank" rel="noopener">X</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <a class="cta" href="https://terentes.com">Visit Website →</a>
+    </article>
+  </main>
+
+  <footer>
+    © 2026 Terentes.com · Terentes.net — Terentes Printzios Family Network · <a href="mailto:info@terentes.com">Contact Us</a>
+  </footer>
+</body>
+</html>
