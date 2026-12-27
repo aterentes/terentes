@@ -1,7 +1,6 @@
 {
   "title": "Terentes-Printzios Network",
   "subtitle": "Personal websites, IT insights, and medical research from Greece.",
-  "domain": "terentes.com",
   "members": [
     {
       "name": "Thanos (Athanasios)",
@@ -10,11 +9,11 @@
       "accent": "violet",
       "photo": "aterentes_400x400.jpg",
       "bio": "UK Computer Science & MSc Business IT graduate working in technology in Greece since 2002.",
-      "subdomain": "thanos",
+      "website": "",
       "socials": [
-        { "label": "X", "host": "x.com", "path": "aterentes" },
-        { "label": "LinkedIn", "host": "https://linkedin.com", "path": "in/aterentes" },
-        { "label": "Instagram", "host": "instagram.com", "path": "aterentes" }
+        { "label": "X", "url": "" },
+        { "label": "LinkedIn", "url": "" },
+        { "label": "Instagram", "url": "" }
       ]
     },
     {
@@ -24,12 +23,12 @@
       "accent": "teal",
       "photo": "dterentes_400x400.jpg",
       "bio": "University of Patras medical honors graduate (2007) with a PhD from the University of Athens (2014).",
-      "subdomain": "dimitris",
+      "website": "",
       "socials": [
-        { "label": "X", "host": "x.com", "path": "dterentes" },
-        { "label": "LinkedIn", "host": "linkedin.com", "path": "in/dimitrios-terentes-printzios" },
-        { "label": "Google Scholar", "host": "https://google.com", "path": "citations?user=w1KRD3gAAAAJ" },
-        { "label": "ResearchGate", "host": "researchgate.net", "path": "profile/Dimitrios-Terentes-Printzios" }
+        { "label": "X", "url": "" },
+        { "label": "LinkedIn", "url": "" },
+        { "label": "Instagram", "url": "" },
+        { "label": "Facebook", "url": "" }
       ]
     },
     {
@@ -39,9 +38,11 @@
       "accent": "slate",
       "photo": "gterentes_4.png",
       "bio": "Born in the UK in 2020 and growing up in Greece since 2021.",
-      "subdomain": "giorgos",
+      "website": "",
       "socials": [
-        { "label": "Instagram", "host": "instagram.com", "path": "" }
+        { "label": "X", "url": "" },
+        { "label": "LinkedIn", "url": "" },
+        { "label": "Instagram", "url": "" }
       ]
     }
   ]
