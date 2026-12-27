@@ -1,0 +1,35 @@
+media:
+  input: .
+  output: .
+
+content:
+  - name: directory
+    label: Family Directory
+    type: file
+    path: family.json
+    fields:
+      - { name: title, label: Main Heading, type: string }
+      - { name: subtitle, label: Subtitle, type: text }
+      - name: members
+        label: Family Members
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Display Name, type: string }
+          - { name: surname, label: Surname, type: string }
+          - { name: role, label: Role Badge, type: string }
+          - name: accent
+            label: Card Color
+            type: select
+            options:
+              values: [violet, teal, slate]
+          - { name: photo, label: Portrait Photo, type: image }
+          - { name: bio, label: Short Bio, type: text }
+          - { name: website, label: Website URL, type: string }
+          - name: socials
+            label: Social Links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Platform Name, type: string }
+              - { name: url, label: Profile URL, type: string }
